@@ -10,10 +10,13 @@
 </p>
 
 <p align="center">
-  <strong>Download APK · v0.1.24 Beta</strong><br>
-  <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-arm64.apk"><strong>↓ ARM64</strong></a>
-  &nbsp;·&nbsp; <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-arm32.apk">↓ ARM32</a>
-  &nbsp;·&nbsp; <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-universal.apk">↓ Universal</a>
+  <strong>Download APK · v0.1.24 Beta</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-arm64.apk"><img src="docs/download-arm64.svg" width="190" height="60" alt="Download ARM64 APK · Most phones"></a>
+  <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-arm32.apk"><img src="docs/download-arm32.svg" width="190" height="60" alt="Download ARM32 APK · 32-bit Android"></a>
+  <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-universal.apk"><img src="docs/download-universal.svg" width="190" height="60" alt="Download Universal APK · 32-bit &amp; 64-bit"></a>
 </p>
 
 <p align="center">
