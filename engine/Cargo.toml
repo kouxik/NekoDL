@@ -1,0 +1,18 @@
+[package]
+name = "nekodl"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+audio2mp3-core = { version = "0.2.0", features = ["pcm-convert"] }
+jni = { version = "0.21.1", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+tokio = { version = "1", features = ["rt", "time", "macros"] }
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }

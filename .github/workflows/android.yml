@@ -1,0 +1,102 @@
+name: Android preview
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NEKO_BUILD: ${{ github.run_number }}
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Test public video selection
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r app/src/main/python/requirements.txt
+          PYTHONPATH=app/src/main/python python -m unittest discover -v -s tests
+      - name: Install SDK, build tools and NDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358"
+      - name: Provision pinned Rust and both Android ARM targets
+        run: |
+          rustup show
+          rustc --version
+          rustup target list --installed
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: rust-phone-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml', 'scripts/android.sh', '**/Cargo.toml') }}
+      - name: Test engine and check Rust
+        run: |
+          cargo fmt --all --check
+          cargo test --locked
+          cargo clippy --locked --all-targets -- -D warnings
+      - name: Build both engines and run JVM tests
+        run: ./gradlew --console=plain testDebugUnitTest lintDebug assembleDebug
+      - name: Build isolated test APKs
+        run: |
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          for phone in universal arm64 arm32; do
+            tasks=(assembleRelease)
+            if [[ "$phone" != universal ]]; then tasks=(clean assembleRelease); fi
+            ./gradlew --console=plain --build-cache -Pphone="$phone" -Ppreview "${tasks[@]}"
+            apk="NekoDL-$phone.apk"
+            "$tools/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey \
+              --ks-pass pass:android --key-pass pass:android --out "$apk" app/build/outputs/apk/release/app-release-unsigned.apk
+            "$tools/apksigner" verify "$apk"
+            "$tools/aapt2" dump badging "$apk" > "$RUNNER_TEMP/info"
+            grep -Fq "package: name='dev.nekodl.preview'" "$RUNNER_TEMP/info"
+            "$tools/zipalign" -c -P 16 4 "$apk"
+            python scripts/verify_apk.py "$phone"
+            sha256sum "$apk" > "$apk.sha256"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: NekoDL-Preview-universal-${{ github.run_number }}
+          path: |
+            NekoDL-universal.apk
+            NekoDL-universal.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: NekoDL-Preview-arm64-${{ github.run_number }}
+          path: |
+            NekoDL-arm64.apk
+            NekoDL-arm64.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: NekoDL-Preview-arm32-${{ github.run_number }}
+          path: |
+            NekoDL-arm32.apk
+            NekoDL-arm32.apk.sha256
+          if-no-files-found: error
+          retention-days: 14

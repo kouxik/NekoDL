@@ -1,0 +1,11 @@
+<resources>
+    <style name="BaseAppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/launch_background</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <!-- Android 10/11 cannot read the saved app theme for the system preview. -->
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <style name="AppTheme" parent="BaseAppTheme" />
+    <color name="launch_background">#F6FAF8</color>
+</resources>

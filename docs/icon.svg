@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="128" height="128">
+  <title>NekoDL</title>
+  <path fill="#253850" d="M12,2 H36 Q46,2 46,12 V36 Q46,46 36,46 H12 Q2,46 2,36 V12 Q2,2 12,2 Z"/>
+  <path fill="#A7EDDA" d="M9,23 L10,10 Q10,8 12,9 L20,15 Q24,14 28,15 L36,9 Q38,8 38,10 L39,23 Q42,38 24,39 Q6,38 9,23 Z"/>
+  <path fill="none" stroke="#253850" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M15,23 v2 M33,23 v2 M24,21 V32 M19,28 L24,33 L29,28"/>
+</svg>

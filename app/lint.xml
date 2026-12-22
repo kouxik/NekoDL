@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Keep version recommendations visible separately from code diagnostics.
+         Upgrades are tested as a compatible Kotlin, KSP, Compose and AGP set. -->
+    <issue id="GradleDependency,AndroidGradlePluginVersion" severity="informational"/>
+    <!-- Private phone builds target ARM64 and ARMv7 only. -->
+    <issue id="ChromeOsAbiSupport" severity="informational"/>
+</lint>
