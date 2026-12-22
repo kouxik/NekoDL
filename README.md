@@ -17,6 +17,14 @@
 
 Share a link to **NekoDL**, choose what to keep and tap **Download**. Your files go straight to Gallery, Music or Downloads.
 
+## Screenshots
+
+<p align="center">
+  <a href="docs/screenshots/home.jpg"><img src="docs/screenshots/home.jpg" width="31%" alt="Home with the media link field and video or audio format picker"></a>
+  <a href="docs/screenshots/downloads.jpg"><img src="docs/screenshots/downloads.jpg" width="31%" alt="Downloads with a saved video, search and media filters"></a>
+  <a href="docs/screenshots/settings.jpg"><img src="docs/screenshots/settings.jpg" width="31%" alt="Settings with theme options, simultaneous downloads and Wi-Fi controls"></a>
+</p>
+
 ## What you can save
 
 - **Instagram** — Reels, videos and photos. Pick just the slides you want from a carousel.
