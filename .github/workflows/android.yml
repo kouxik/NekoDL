@@ -62,13 +62,20 @@ jobs:
       - name: Build isolated test APKs
         run: |
           tools="$ANDROID_HOME/build-tools/35.0.0"
+          umask 077
+          store="$RUNNER_TEMP/preview.p12"
+          trap 'rm -f "$store"' EXIT
+          export PREVIEW_PASSWORD="$(openssl rand -hex 32)"
+          keytool -genkeypair -alias preview -keyalg RSA -keysize 3072 -validity 365 \
+            -dname 'CN=NekoDL Preview' -storetype PKCS12 -keystore "$store" \
+            -storepass:env PREVIEW_PASSWORD -keypass:env PREVIEW_PASSWORD -noprompt
           for phone in universal arm64 arm32; do
             tasks=(assembleRelease)
             if [[ "$phone" != universal ]]; then tasks=(clean assembleRelease); fi
             ./gradlew --console=plain --build-cache -Pphone="$phone" -Ppreview "${tasks[@]}"
             apk="NekoDL-$phone.apk"
-            "$tools/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey \
-              --ks-pass pass:android --key-pass pass:android --out "$apk" app/build/outputs/apk/release/app-release-unsigned.apk
+            "$tools/apksigner" sign --ks "$store" --ks-key-alias preview \
+              --ks-pass env:PREVIEW_PASSWORD --key-pass env:PREVIEW_PASSWORD --out "$apk" app/build/outputs/apk/release/app-release-unsigned.apk
             "$tools/apksigner" verify "$apk"
             "$tools/aapt2" dump badging "$apk" > "$RUNNER_TEMP/info"
             grep -Fq "package: name='dev.nekodl.preview'" "$RUNNER_TEMP/info"
