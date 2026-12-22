@@ -10,7 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kouxik/NekoDL/actions/workflows/android.yml"><strong>↓ Test builds</strong></a>
+  <strong>Download APK · v0.1.24 Beta</strong><br>
+  <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-arm64.apk"><strong>↓ ARM64</strong></a>
+  &nbsp;·&nbsp; <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-arm32.apk">↓ ARM32</a>
+  &nbsp;·&nbsp; <a href="https://github.com/kouxik/NekoDL/releases/download/v0.1.24/NekoDL-v0.1.24-universal.apk">↓ Universal</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kouxik/NekoDL/releases/latest">Latest release</a>
   &nbsp;·&nbsp; <a href="docs/phone-guide.md">Install guide</a>
   &nbsp;·&nbsp; <a href="docs/privacy.md">Privacy</a>
 </p>
