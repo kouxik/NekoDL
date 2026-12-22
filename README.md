@@ -50,7 +50,9 @@ Use NekoDL for public media you have permission to save.
 
 <p align="center">
   <a href="docs/architecture.md">How it works</a> &nbsp;·&nbsp;
-  <a href="docs/roadmap.md">Roadmap</a>
+  <a href="docs/roadmap.md">Roadmap</a> &nbsp;·&nbsp;
+  <a href="LICENSE.md">Apache 2.0</a> &nbsp;·&nbsp;
+  <a href="docs/third-party.md">Notices</a>
 </p>
 
 <p align="center">
